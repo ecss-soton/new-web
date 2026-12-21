@@ -129,6 +129,8 @@ Add the table labels and rating formula to `GAME_LEADERBOARD_CONFIGS` in `src/ut
 
 `computeLeaderboard(records, config)` does the rest: games, wins, win rate, current/max streak (London day keys), average, rating, and ranking. The server endpoint also removes players who opted out.
 
+**Streak grace periods.** Admins can add periods (Games global → *Streak grace periods*, per game, inclusive UK dates) after outages. Missing days inside a period do not break a streak for players who solved on the day before the days they missed; bridged days are not counted as streak days. Endpoints load them with `getStreakGracePeriods` and pass them as the 4th argument of `computeLeaderboard`.
+
 ### 6. Leaderboard page
 
 Create `src/app/(pages)/games/my-game/leaderboard/page.tsx` (see `logic-gate-lab/leaderboard/page.tsx`):

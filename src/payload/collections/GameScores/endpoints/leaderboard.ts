@@ -6,6 +6,7 @@ import {
   type ScoreRecord,
 } from '../../../../utilities/games/leaderboard'
 import { getHiddenUserIds } from '../../../utilities/gameVisibility'
+import { getStreakGracePeriods } from '../../../utilities/streakGrace'
 
 interface ScoreDoc {
   user: string | { id: string }
@@ -49,7 +50,15 @@ export const leaderboard: PayloadHandler = async (req, res): Promise<void> => {
       })
     }
 
-    res.json({ game, leaderboard: computeLeaderboard(records, config) })
+    res.json({
+      game,
+      leaderboard: computeLeaderboard(
+        records,
+        config,
+        undefined,
+        await getStreakGracePeriods(payload, game),
+      ),
+    })
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : 'Unknown error'
     payload.logger.error(message)

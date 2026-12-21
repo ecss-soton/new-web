@@ -1890,6 +1890,15 @@ export interface Footer {
 export interface Game {
   id: string;
   disabledGames?: ('wordle' | 'logic-gate-lab' | 'base-blitz')[] | null;
+  streakGracePeriods?:
+    | {
+        game: 'wordle' | 'logic-gate-lab';
+        from: string;
+        to: string;
+        reason?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
