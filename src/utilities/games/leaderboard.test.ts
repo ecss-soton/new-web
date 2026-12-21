@@ -20,14 +20,15 @@ const record = (date: string, solved = true): ScoreRecord => ({
   value: 4,
 })
 
+const toRecord = (entry: string | [string, boolean]): ScoreRecord =>
+  Array.isArray(entry) ? record(entry[0], entry[1]) : record(entry)
+
 const streaks = (
   dates: Array<string | [string, boolean]>,
   today: string,
   periods: StreakGracePeriod[] = grace,
-) => {
-  const records = dates.map(entry =>
-    Array.isArray(entry) ? record(entry[0], entry[1]) : record(entry),
-  )
+): { current: number; max: number; games: number } => {
+  const records = dates.map(toRecord)
   const [row] = computeLeaderboard(records, config, today, periods)
   return { current: row.currentStreak, max: row.maxStreak, games: row.games }
 }
