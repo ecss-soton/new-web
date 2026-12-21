@@ -6,6 +6,7 @@ import {
   GAME_LEADERBOARD_CONFIGS,
   type ScoreRecord,
 } from '../../../../utilities/games/leaderboard'
+import { getStreakGracePeriods } from '../../../utilities/streakGrace'
 
 interface WordleScoreDoc {
   displayName?: string | null
@@ -43,7 +44,12 @@ export const stats: PayloadHandler = async (req, res): Promise<void> => {
       }
     }
 
-    const row = computeLeaderboard(records, GAME_LEADERBOARD_CONFIGS.wordle)[0]
+    const row = computeLeaderboard(
+      records,
+      GAME_LEADERBOARD_CONFIGS.wordle,
+      undefined,
+      await getStreakGracePeriods(payload, 'wordle'),
+    )[0]
     const latest = docs[docs.length - 1]
 
     res.json({

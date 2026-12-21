@@ -1,4 +1,4 @@
-import { addDays, getDayKey, isNextDay } from './daily'
+import { addDays, daysBetween, getDayKey, getDayNumber } from './daily'
 
 /**
  * Shared game leaderboard model.
@@ -107,35 +107,94 @@ const sortByDate = (records: ScoreRecord[]): ScoreRecord[] =>
     return 0
   })
 
-const computeCurrentStreak = (sorted: ScoreRecord[], today: string): number => {
+/**
+ * A period (inclusive, London day keys) during which missing a day does not break a
+ * streak, e.g. a site outage. It only protects players who solved on the day before
+ * the days they missed, so someone who solved on the day before `from` stays connected
+ * to their next play on or before the day after `to`. The bridged days are not
+ * counted as streak days.
+ */
+export interface StreakGracePeriod {
+  from: string
+  to: string
+}
+
+/** Drops invalid periods and merges overlapping/adjacent ones, sorted by start. */
+export const normalizeGracePeriods = (periods: StreakGracePeriod[] = []): StreakGracePeriod[] => {
+  const valid = periods
+    .filter(
+      period =>
+        !Number.isNaN(getDayNumber(period.from)) &&
+        !Number.isNaN(getDayNumber(period.to)) &&
+        period.from <= period.to,
+    )
+    .map(period => ({ from: period.from, to: period.to }))
+    .sort((a, b) => (a.from < b.from ? -1 : a.from > b.from ? 1 : 0))
+
+  const merged: StreakGracePeriod[] = []
+  for (const period of valid) {
+    const last = merged[merged.length - 1]
+    if (last && period.from <= addDays(last.to, 1)) {
+      if (period.to > last.to) last.to = period.to
+    } else {
+      merged.push(period)
+    }
+  }
+  return merged
+}
+
+/**
+ * Whether two consecutive records keep a streak going: either they are on
+ * consecutive days, or every day between them falls inside one grace period.
+ */
+const isConnected = (
+  previous: string,
+  next: string,
+  gracePeriods: StreakGracePeriod[],
+): boolean => {
+  const gap = daysBetween(previous, next)
+  if (gap === 1) return true
+  if (gap < 1) return false
+
+  return gracePeriods.some(
+    period => addDays(previous, 1) >= period.from && addDays(next, -1) <= period.to,
+  )
+}
+
+const computeCurrentStreak = (
+  sorted: ScoreRecord[],
+  today: string,
+  gracePeriods: StreakGracePeriod[],
+): number => {
   const latest = sorted[sorted.length - 1]
   if (!latest) return 0
 
   // The streak survives a day that has not been played yet, but not a missed day.
-  let expected: string
-  if (latest.date === today) expected = today
-  else if (isNextDay(latest.date, today)) expected = latest.date
-  else return 0
+  if (latest.date !== today && !isConnected(latest.date, today, gracePeriods)) return 0
 
   let streak = 0
   for (let index = sorted.length - 1; index >= 0; index--) {
     const record = sorted[index]
-    if (record.date !== expected || !record.solved) break
+    if (!record.solved) break
+    if (
+      index < sorted.length - 1 &&
+      !isConnected(record.date, sorted[index + 1].date, gracePeriods)
+    )
+      break
     streak += 1
-    expected = addDays(expected, -1)
   }
 
   return streak
 }
 
-const computeMaxStreak = (sorted: ScoreRecord[]): number => {
+const computeMaxStreak = (sorted: ScoreRecord[], gracePeriods: StreakGracePeriod[]): number => {
   let maxStreak = 0
   let streak = 0
   let previousDate = ''
 
   for (const record of sorted) {
     if (record.solved) {
-      streak = previousDate && isNextDay(previousDate, record.date) ? streak + 1 : 1
+      streak = previousDate && isConnected(previousDate, record.date, gracePeriods) ? streak + 1 : 1
       if (streak > maxStreak) maxStreak = streak
     } else {
       streak = 0
@@ -150,7 +209,9 @@ export const computeLeaderboard = (
   records: ScoreRecord[],
   config: GameLeaderboardConfig,
   today: string = getDayKey(),
+  streakGracePeriods: StreakGracePeriod[] = [],
 ): LeaderboardRow[] => {
+  const gracePeriods = normalizeGracePeriods(streakGracePeriods)
   const byUser = new Map<string, ScoreRecord[]>()
 
   for (const record of records) {
@@ -180,8 +241,8 @@ export const computeLeaderboard = (
       games,
       wins,
       winRate,
-      currentStreak: computeCurrentStreak(sorted, today),
-      maxStreak: computeMaxStreak(sorted),
+      currentStreak: computeCurrentStreak(sorted, today, gracePeriods),
+      maxStreak: computeMaxStreak(sorted, gracePeriods),
       average,
     }
 

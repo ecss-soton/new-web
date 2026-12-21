@@ -33987,6 +33987,7 @@ type FooterUpdateDocAccess {
 
 type Game {
   disabledGames: [Game_disabledGames!]
+  streakGracePeriods: [Game_StreakGracePeriods!]
   updatedAt: DateTime
   createdAt: DateTime
 }
@@ -33997,6 +33998,19 @@ enum Game_disabledGames {
   base_blitz
 }
 
+type Game_StreakGracePeriods {
+  game: Game_StreakGracePeriods_game
+  from: String
+  to: String
+  reason: String
+  id: String
+}
+
+enum Game_StreakGracePeriods_game {
+  wordle
+  logic_gate_lab
+}
+
 type gamesDocAccess {
   fields: GamesDocAccessFields
   read: GamesReadDocAccess
@@ -34005,6 +34019,7 @@ type gamesDocAccess {
 
 type GamesDocAccessFields {
   disabledGames: GamesDocAccessFields_disabledGames
+  streakGracePeriods: GamesDocAccessFields_streakGracePeriods
   updatedAt: GamesDocAccessFields_updatedAt
   createdAt: GamesDocAccessFields_createdAt
 }
@@ -34029,6 +34044,153 @@ type GamesDocAccessFields_disabledGames_Update {
 }
 
 type GamesDocAccessFields_disabledGames_Delete {
+  permission: Boolean!
+}
+
+type GamesDocAccessFields_streakGracePeriods {
+  create: GamesDocAccessFields_streakGracePeriods_Create
+  read: GamesDocAccessFields_streakGracePeriods_Read
+  update: GamesDocAccessFields_streakGracePeriods_Update
+  delete: GamesDocAccessFields_streakGracePeriods_Delete
+  fields: GamesDocAccessFields_streakGracePeriods_Fields
+}
+
+type GamesDocAccessFields_streakGracePeriods_Create {
+  permission: Boolean!
+}
+
+type GamesDocAccessFields_streakGracePeriods_Read {
+  permission: Boolean!
+}
+
+type GamesDocAccessFields_streakGracePeriods_Update {
+  permission: Boolean!
+}
+
+type GamesDocAccessFields_streakGracePeriods_Delete {
+  permission: Boolean!
+}
+
+type GamesDocAccessFields_streakGracePeriods_Fields {
+  game: GamesDocAccessFields_streakGracePeriods_game
+  from: GamesDocAccessFields_streakGracePeriods_from
+  to: GamesDocAccessFields_streakGracePeriods_to
+  reason: GamesDocAccessFields_streakGracePeriods_reason
+  id: GamesDocAccessFields_streakGracePeriods_id
+}
+
+type GamesDocAccessFields_streakGracePeriods_game {
+  create: GamesDocAccessFields_streakGracePeriods_game_Create
+  read: GamesDocAccessFields_streakGracePeriods_game_Read
+  update: GamesDocAccessFields_streakGracePeriods_game_Update
+  delete: GamesDocAccessFields_streakGracePeriods_game_Delete
+}
+
+type GamesDocAccessFields_streakGracePeriods_game_Create {
+  permission: Boolean!
+}
+
+type GamesDocAccessFields_streakGracePeriods_game_Read {
+  permission: Boolean!
+}
+
+type GamesDocAccessFields_streakGracePeriods_game_Update {
+  permission: Boolean!
+}
+
+type GamesDocAccessFields_streakGracePeriods_game_Delete {
+  permission: Boolean!
+}
+
+type GamesDocAccessFields_streakGracePeriods_from {
+  create: GamesDocAccessFields_streakGracePeriods_from_Create
+  read: GamesDocAccessFields_streakGracePeriods_from_Read
+  update: GamesDocAccessFields_streakGracePeriods_from_Update
+  delete: GamesDocAccessFields_streakGracePeriods_from_Delete
+}
+
+type GamesDocAccessFields_streakGracePeriods_from_Create {
+  permission: Boolean!
+}
+
+type GamesDocAccessFields_streakGracePeriods_from_Read {
+  permission: Boolean!
+}
+
+type GamesDocAccessFields_streakGracePeriods_from_Update {
+  permission: Boolean!
+}
+
+type GamesDocAccessFields_streakGracePeriods_from_Delete {
+  permission: Boolean!
+}
+
+type GamesDocAccessFields_streakGracePeriods_to {
+  create: GamesDocAccessFields_streakGracePeriods_to_Create
+  read: GamesDocAccessFields_streakGracePeriods_to_Read
+  update: GamesDocAccessFields_streakGracePeriods_to_Update
+  delete: GamesDocAccessFields_streakGracePeriods_to_Delete
+}
+
+type GamesDocAccessFields_streakGracePeriods_to_Create {
+  permission: Boolean!
+}
+
+type GamesDocAccessFields_streakGracePeriods_to_Read {
+  permission: Boolean!
+}
+
+type GamesDocAccessFields_streakGracePeriods_to_Update {
+  permission: Boolean!
+}
+
+type GamesDocAccessFields_streakGracePeriods_to_Delete {
+  permission: Boolean!
+}
+
+type GamesDocAccessFields_streakGracePeriods_reason {
+  create: GamesDocAccessFields_streakGracePeriods_reason_Create
+  read: GamesDocAccessFields_streakGracePeriods_reason_Read
+  update: GamesDocAccessFields_streakGracePeriods_reason_Update
+  delete: GamesDocAccessFields_streakGracePeriods_reason_Delete
+}
+
+type GamesDocAccessFields_streakGracePeriods_reason_Create {
+  permission: Boolean!
+}
+
+type GamesDocAccessFields_streakGracePeriods_reason_Read {
+  permission: Boolean!
+}
+
+type GamesDocAccessFields_streakGracePeriods_reason_Update {
+  permission: Boolean!
+}
+
+type GamesDocAccessFields_streakGracePeriods_reason_Delete {
+  permission: Boolean!
+}
+
+type GamesDocAccessFields_streakGracePeriods_id {
+  create: GamesDocAccessFields_streakGracePeriods_id_Create
+  read: GamesDocAccessFields_streakGracePeriods_id_Read
+  update: GamesDocAccessFields_streakGracePeriods_id_Update
+  delete: GamesDocAccessFields_streakGracePeriods_id_Delete
+}
+
+type GamesDocAccessFields_streakGracePeriods_id_Create {
+  permission: Boolean!
+}
+
+type GamesDocAccessFields_streakGracePeriods_id_Read {
+  permission: Boolean!
+}
+
+type GamesDocAccessFields_streakGracePeriods_id_Update {
+  permission: Boolean!
+}
+
+type GamesDocAccessFields_streakGracePeriods_id_Delete {
   permission: Boolean!
 }
 
@@ -47385,6 +47547,7 @@ type gamesAccess {
 
 type GamesFields {
   disabledGames: GamesFields_disabledGames
+  streakGracePeriods: GamesFields_streakGracePeriods
   updatedAt: GamesFields_updatedAt
   createdAt: GamesFields_createdAt
 }
@@ -47409,6 +47572,153 @@ type GamesFields_disabledGames_Update {
 }
 
 type GamesFields_disabledGames_Delete {
+  permission: Boolean!
+}
+
+type GamesFields_streakGracePeriods {
+  create: GamesFields_streakGracePeriods_Create
+  read: GamesFields_streakGracePeriods_Read
+  update: GamesFields_streakGracePeriods_Update
+  delete: GamesFields_streakGracePeriods_Delete
+  fields: GamesFields_streakGracePeriods_Fields
+}
+
+type GamesFields_streakGracePeriods_Create {
+  permission: Boolean!
+}
+
+type GamesFields_streakGracePeriods_Read {
+  permission: Boolean!
+}
+
+type GamesFields_streakGracePeriods_Update {
+  permission: Boolean!
+}
+
+type GamesFields_streakGracePeriods_Delete {
+  permission: Boolean!
+}
+
+type GamesFields_streakGracePeriods_Fields {
+  game: GamesFields_streakGracePeriods_game
+  from: GamesFields_streakGracePeriods_from
+  to: GamesFields_streakGracePeriods_to
+  reason: GamesFields_streakGracePeriods_reason
+  id: GamesFields_streakGracePeriods_id
+}
+
+type GamesFields_streakGracePeriods_game {
+  create: GamesFields_streakGracePeriods_game_Create
+  read: GamesFields_streakGracePeriods_game_Read
+  update: GamesFields_streakGracePeriods_game_Update
+  delete: GamesFields_streakGracePeriods_game_Delete
+}
+
+type GamesFields_streakGracePeriods_game_Create {
+  permission: Boolean!
+}
+
+type GamesFields_streakGracePeriods_game_Read {
+  permission: Boolean!
+}
+
+type GamesFields_streakGracePeriods_game_Update {
+  permission: Boolean!
+}
+
+type GamesFields_streakGracePeriods_game_Delete {
+  permission: Boolean!
+}
+
+type GamesFields_streakGracePeriods_from {
+  create: GamesFields_streakGracePeriods_from_Create
+  read: GamesFields_streakGracePeriods_from_Read
+  update: GamesFields_streakGracePeriods_from_Update
+  delete: GamesFields_streakGracePeriods_from_Delete
+}
+
+type GamesFields_streakGracePeriods_from_Create {
+  permission: Boolean!
+}
+
+type GamesFields_streakGracePeriods_from_Read {
+  permission: Boolean!
+}
+
+type GamesFields_streakGracePeriods_from_Update {
+  permission: Boolean!
+}
+
+type GamesFields_streakGracePeriods_from_Delete {
+  permission: Boolean!
+}
+
+type GamesFields_streakGracePeriods_to {
+  create: GamesFields_streakGracePeriods_to_Create
+  read: GamesFields_streakGracePeriods_to_Read
+  update: GamesFields_streakGracePeriods_to_Update
+  delete: GamesFields_streakGracePeriods_to_Delete
+}
+
+type GamesFields_streakGracePeriods_to_Create {
+  permission: Boolean!
+}
+
+type GamesFields_streakGracePeriods_to_Read {
+  permission: Boolean!
+}
+
+type GamesFields_streakGracePeriods_to_Update {
+  permission: Boolean!
+}
+
+type GamesFields_streakGracePeriods_to_Delete {
+  permission: Boolean!
+}
+
+type GamesFields_streakGracePeriods_reason {
+  create: GamesFields_streakGracePeriods_reason_Create
+  read: GamesFields_streakGracePeriods_reason_Read
+  update: GamesFields_streakGracePeriods_reason_Update
+  delete: GamesFields_streakGracePeriods_reason_Delete
+}
+
+type GamesFields_streakGracePeriods_reason_Create {
+  permission: Boolean!
+}
+
+type GamesFields_streakGracePeriods_reason_Read {
+  permission: Boolean!
+}
+
+type GamesFields_streakGracePeriods_reason_Update {
+  permission: Boolean!
+}
+
+type GamesFields_streakGracePeriods_reason_Delete {
+  permission: Boolean!
+}
+
+type GamesFields_streakGracePeriods_id {
+  create: GamesFields_streakGracePeriods_id_Create
+  read: GamesFields_streakGracePeriods_id_Read
+  update: GamesFields_streakGracePeriods_id_Update
+  delete: GamesFields_streakGracePeriods_id_Delete
+}
+
+type GamesFields_streakGracePeriods_id_Create {
+  permission: Boolean!
+}
+
+type GamesFields_streakGracePeriods_id_Read {
+  permission: Boolean!
+}
+
+type GamesFields_streakGracePeriods_id_Update {
+  permission: Boolean!
+}
+
+type GamesFields_streakGracePeriods_id_Delete {
   permission: Boolean!
 }
 
@@ -49464,6 +49774,7 @@ enum Footer_NavItems_Link_ReferenceRelationshipInputRelationTo {
 
 input mutationGameInput {
   disabledGames: [Game_disabledGames_MutationInput]
+  streakGracePeriods: [mutationGame_StreakGracePeriodsInput]
   updatedAt: String
   createdAt: String
 }
@@ -49472,4 +49783,17 @@ enum Game_disabledGames_MutationInput {
   wordle
   logic_gate_lab
   base_blitz
+}
+
+input mutationGame_StreakGracePeriodsInput {
+  game: Game_StreakGracePeriods_game_MutationInput!
+  from: String!
+  to: String!
+  reason: String
+  id: String
+}
+
+enum Game_StreakGracePeriods_game_MutationInput {
+  wordle
+  logic_gate_lab
 }

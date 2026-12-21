@@ -7,6 +7,7 @@ import {
   type ScoreRecord,
 } from '../../../../utilities/games/leaderboard'
 import { getHiddenUserIds } from '../../../utilities/gameVisibility'
+import { getStreakGracePeriods } from '../../../utilities/streakGrace'
 
 interface WordleScoreDoc {
   user: string | { id: string }
@@ -49,7 +50,12 @@ export const leaderboard: PayloadHandler = async (req, res): Promise<void> => {
     }
 
     res.json({
-      leaderboard: computeLeaderboard(records, GAME_LEADERBOARD_CONFIGS.wordle),
+      leaderboard: computeLeaderboard(
+        records,
+        GAME_LEADERBOARD_CONFIGS.wordle,
+        undefined,
+        await getStreakGracePeriods(payload, 'wordle'),
+      ),
     })
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : 'Unknown error'
